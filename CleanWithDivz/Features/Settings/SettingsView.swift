@@ -25,6 +25,11 @@ private struct GeneralSettingsTab: View {
                 }
                 .pickerStyle(.segmented)
             }
+            Section("Menu Bar") {
+                Toggle("Show CleanWithDivz in the menu bar", isOn: $settings.showMenuBarIcon)
+                Text("The menu bar dashboard shows live disk, memory, battery, CPU, network and Bluetooth status. While it's shown, CleanWithDivz keeps running after you close its window.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Section("Startup") {
                 Toggle("Launch at login", isOn: Binding(get: { settings.launchAtLogin }, set: { settings.setLaunchAtLogin($0) }))
                 if let message = settings.launchAtLoginMessage {
@@ -186,7 +191,7 @@ private struct AboutSettingsTab: View {
             Divider().frame(width: 320)
             VStack(alignment: .leading, spacing: 8) {
                 Label("All scanning happens locally on your Mac.", systemImage: "lock.shield")
-                Label("No analytics, accounts or network requests.", systemImage: "network.slash")
+                Label("No analytics or accounts. The only network use is the speed test you start (speed.cloudflare.com).", systemImage: "network")
                 Label("Files are moved to the Trash and only after you confirm.", systemImage: "trash")
                 Label("macOS privacy protections are respected, never bypassed.", systemImage: "hand.raised")
             }

@@ -10,6 +10,26 @@ A native macOS cleaning utility written in Swift and SwiftUI. It does five thing
 | **Large Files** | Scan one or more folders (with exclusions) for files over 100 MB / 500 MB / 1 GB / 5 GB / a custom size. Search, sort, filter by type, Quick Look preview, Open, Reveal, and Move to Trash after review. |
 | **Uninstaller** | Lists apps in `/Applications` and `~/Applications` with icon, developer (from the code signature), version, size, install date and last-opened date. Finds related files in `~/Library` that can be reliably attributed to the app, lets you deselect any, then moves the app and the selected files to the Trash. |
 
+### Menu bar dashboard
+
+Click the ✦ icon in the menu bar to open a compact dashboard (it closes when you click elsewhere):
+
+<img src="docs/menubar-dashboard.png" width="320" alt="Menu bar dashboard">
+
+| Card | Source | Action |
+|---|---|---|
+| **Mac Health** | Rules over disk free space, kernel memory pressure, thermal state, battery condition and XProtect freshness. Hover to see the reasons. | — |
+| **Protection** | Apple's built-in **XProtect** version and its last update, read from macOS. CleanWithDivz has no malware scanner of its own and doesn't claim one. | — |
+| **Macintosh HD** | Volume capacity / available (same numbers as Finder) | **Free Up** opens System Junk and starts a scan; clicking the card opens Storage Analyzer |
+| **Memory** | `host_statistics64` (used = app + wired + compressed, like Activity Monitor) and `kern.memorystatus_level` for pressure | **Free Up** shows the apps using the most memory, with a Quit button for each (a normal quit, never a force-quit) plus a link to Activity Monitor. RAM is never "purged". |
+| **Battery** | IOKit power sources: %, charging state, time remaining or time to full. Macs without a battery show "running on power adapter". | — |
+| **CPU** | `host_processor_info` load, sampled every 2 s, plus the thermal state. macOS has no supported temperature API, so temperature shows **Unavailable**. | — |
+| **Wi-Fi** | `NWPathMonitor` + CoreWLAN (the network name appears only if Location Services already allows it); upload and download rates from interface byte counters | **Test Speed** runs a real test (ping, then multi-stream download and upload) against `speed.cloudflare.com`, with progress, Cancel, Retry and errors for offline or failed runs |
+| **Connected Devices** | IOBluetooth connected devices. Battery levels appear when macOS publishes them in the I/O Registry (Apple keyboards, mice and trackpads); AirPods battery isn't publicly exposed, so it's hidden rather than guessed. | — |
+| **Footer** | App icon → main window · **Show CleanWithDivz** → Smart Scan dashboard · ⚙ → Settings | |
+
+Monitoring only runs while the dashboard is visible, and slow calls (Bluetooth) run off the main thread. While the menu bar icon is enabled, closing the main window keeps the app running. You can turn the icon off in Settings › General › Menu Bar. The first time Bluetooth devices are read, macOS asks for Bluetooth permission.
+
 Everything is real: sizes come from the filesystem (allocated, on-disk bytes), disk numbers from `URLResourceValues`, app data from bundle `Info.plist`s and code signatures. Nothing is simulated.
 
 ## Safety model
@@ -31,7 +51,7 @@ File safety beats everything else:
 * **Running apps** are asked to quit normally (never force-quit) before they're uninstalled.
 * **Admin-owned apps:** if moving the bundle fails for lack of permission, the app hands it to `NSWorkspace.recycle`, which asks macOS for administrator approval the same way Finder does.
 * **Unreadable items are skipped and reported.** The app never tries to get around privacy permissions.
-* **No shell commands, no network access, no analytics.** Every cleanup is logged in Settings › Cleaning › Cleanup History.
+* **No shell commands and no analytics.** The only network traffic is a speed test you start yourself. Every cleanup is logged in Settings › Cleaning › Cleanup History.
 
 ### macOS limitations (and what the app does instead)
 
@@ -53,16 +73,18 @@ CleanWithDivz/
 │   ├── Models/             Navigation, FileKind, storage/cleanup/app models, SystemInfo
 │   ├── Services/           FileSystemScanner, JunkScanner, LargeFileScanner, StorageAnalysisService,
 │   │                       FolderAnalyzer, AppDiscoveryService, AssociatedFilesFinder, SafetyGuard,
-│   │                       FileRemovalService, CleanupHistoryStore, AppSettings, system services
+│   │                       FileRemovalService, CleanupHistoryStore, AppSettings, system services,
+│   │                       Monitoring/ (CPU, memory, network, battery, Bluetooth, XProtect, health, speed test)
 │   ├── Utilities/          ScanCounter (lock-based progress), concurrency helpers, TreemapLayout
 │   └── Extensions/
+├── MenuBar/                MenuBarViewModel, MenuBarDashboardView, Components/ (cards, footer)
 ├── Features/
 │   ├── Dashboard/  SmartScan/  SystemJunk/  StorageAnalyzer/  LargeFiles/
 │   ├── ApplicationUninstaller/  Settings/
 ├── Components/             DesignSystem, Sidebar, Cards, Charts (donut, treemap), FileLists,
 │                           Buttons (animated scan button), Controls (search/filter/sort), Dialogs, States
 └── Resources/              Info.plist, entitlements, asset catalog
-Tests/                      XCTest unit tests (55)
+Tests/                      XCTest unit tests (70)
 ```
 
 * **Services** are plain `Sendable` value types, independent of the UI, with injectable roots, so tests run on throwaway folders.

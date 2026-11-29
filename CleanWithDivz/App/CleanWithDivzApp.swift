@@ -37,5 +37,18 @@ struct CleanWithDivzApp: App {
                 .environment(appState)
                 .environment(appState.settings)
         }
+
+        MenuBarExtra(isInserted: Binding(
+            get: { appState.settings.showMenuBarIcon },
+            set: { appState.settings.showMenuBarIcon = $0 }
+        )) {
+            MenuBarDashboardView()
+                .environment(appState)
+                .environment(appState.settings)
+        } label: {
+            Image(systemName: "sparkles")
+                .accessibilityLabel("CleanWithDivz")
+        }
+        .menuBarExtraStyle(.window)
     }
 }

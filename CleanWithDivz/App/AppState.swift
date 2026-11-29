@@ -51,6 +51,7 @@ final class AppState {
     let storage: StorageAnalyzerViewModel
     let uninstaller: UninstallerViewModel
     let smartScan: SmartScanViewModel
+    let menuBar: MenuBarViewModel
 
     init(settings: AppSettings? = nil, history: CleanupHistoryStore? = nil) {
         let settings = settings ?? AppSettings()
@@ -71,6 +72,7 @@ final class AppState {
         uninstaller = UninstallerViewModel(context: context)
         smartScan = SmartScanViewModel(context: context, junk: junk, largeFiles: largeFiles,
                                        storage: storage, uninstaller: uninstaller)
+        menuBar = MenuBarViewModel(systemInfo: smartScan.systemInfo)
     }
 
     func select(_ item: SidebarItem) {

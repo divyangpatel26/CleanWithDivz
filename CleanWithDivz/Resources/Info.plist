@@ -26,6 +26,8 @@
 	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>CleanWithDivz shows your connected Bluetooth devices and their battery levels in the menu bar dashboard.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Divz. All rights reserved.</string>
 	<key>NSPrincipalClass</key>

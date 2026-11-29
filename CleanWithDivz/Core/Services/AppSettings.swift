@@ -50,6 +50,9 @@ final class AppSettings {
     var skipRunningAppCaches: Bool { didSet { defaults.set(skipRunningAppCaches, forKey: Key.skipRunning) } }
     var diagnosticReportAgeDays: Int { didSet { defaults.set(diagnosticReportAgeDays, forKey: Key.diagnosticAge) } }
     var tempFileAgeDays: Int { didSet { defaults.set(tempFileAgeDays, forKey: Key.tempAge) } }
+    var showMenuBarIcon: Bool { didSet { defaults.set(showMenuBarIcon, forKey: Self.showMenuBarIconKey) } }
+
+    nonisolated static let showMenuBarIconKey = "showMenuBarIcon"
 
     private(set) var launchAtLogin: Bool
     private(set) var launchAtLoginMessage: String?
@@ -69,6 +72,7 @@ final class AppSettings {
         skipRunningAppCaches = defaults.object(forKey: Key.skipRunning) as? Bool ?? true
         diagnosticReportAgeDays = defaults.object(forKey: Key.diagnosticAge) as? Int ?? 7
         tempFileAgeDays = defaults.object(forKey: Key.tempAge) as? Int ?? 3
+        showMenuBarIcon = defaults.object(forKey: Self.showMenuBarIconKey) as? Bool ?? true
         launchAtLogin = SMAppService.mainApp.status == .enabled
     }
 
