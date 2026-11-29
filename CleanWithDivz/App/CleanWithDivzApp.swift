@@ -1,0 +1,41 @@
+import SwiftUI
+
+@main
+struct CleanWithDivzApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @State private var appState = AppState()
+
+    var body: some Scene {
+        Window("CleanWithDivz", id: "main") {
+            ContentView()
+                .environment(appState)
+                .environment(appState.settings)
+                .frame(minWidth: 1080, minHeight: 700)
+                .onAppear { appState.settings.applyAppearance() }
+        }
+        .defaultSize(width: 1240, height: 800)
+        .windowToolbarStyle(.unified(showsTitle: true))
+        .commands {
+            CommandGroup(replacing: .newItem) {}
+            CommandMenu("Scan") {
+                Button("Run Smart Scan") {
+                    appState.select(.smartScan)
+                    appState.smartScan.start()
+                }
+                .keyboardShortcut("r", modifiers: [.command, .shift])
+                .disabled(appState.smartScan.isScanning)
+                Divider()
+                ForEach(SidebarItem.allCases) { item in
+                    Button(item.title) { appState.select(item) }
+                        .keyboardShortcut(item.shortcut, modifiers: .command)
+                }
+            }
+        }
+
+        Settings {
+            SettingsView()
+                .environment(appState)
+                .environment(appState.settings)
+        }
+    }
+}

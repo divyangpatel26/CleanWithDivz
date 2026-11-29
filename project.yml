@@ -1,0 +1,67 @@
+name: CleanWithDivz
+options:
+  bundleIdPrefix: com.divz
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    # Universal binary: Apple Silicon + Intel
+    ARCHS: "$(ARCHS_STANDARD)"
+    ENABLE_HARDENED_RUNTIME: YES
+    # Ad-hoc signing by default ("Sign to Run Locally").
+    # For distribution set DEVELOPMENT_TEAM and a Developer ID identity (see README).
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    DEAD_CODE_STRIPPING: YES
+  configs:
+    Debug:
+      ONLY_ACTIVE_ARCH: YES
+    Release:
+      ONLY_ACTIVE_ARCH: NO
+      CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+
+targets:
+  CleanWithDivz:
+    type: application
+    platform: macOS
+    sources:
+      - CleanWithDivz
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.divz.CleanWithDivz
+        PRODUCT_NAME: CleanWithDivz
+        INFOPLIST_FILE: CleanWithDivz/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CleanWithDivz/Resources/CleanWithDivz.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+
+  CleanWithDivzTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+    dependencies:
+      - target: CleanWithDivz
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.divz.CleanWithDivzTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/CleanWithDivz.app/Contents/MacOS/CleanWithDivz"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  CleanWithDivz:
+    build:
+      targets:
+        CleanWithDivz: all
+        CleanWithDivzTests: [test]
+    test:
+      targets:
+        - CleanWithDivzTests
