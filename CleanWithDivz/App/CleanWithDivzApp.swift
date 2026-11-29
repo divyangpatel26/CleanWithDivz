@@ -17,6 +17,12 @@ struct CleanWithDivzApp: App {
         .windowToolbarStyle(.unified(showsTitle: true))
         .commands {
             CommandGroup(replacing: .newItem) {}
+            CommandGroup(replacing: .appTermination) {
+                Button("Close to Menu Bar") { AppLifecycle.shared.moveToMenuBar() }
+                    .keyboardShortcut("q", modifiers: .command)
+                Button("Quit CleanWithDivz Completely") { AppLifecycle.shared.quit() }
+                    .keyboardShortcut("q", modifiers: [.command, .option])
+            }
             CommandMenu("Scan") {
                 Button("Run Smart Scan") {
                     appState.select(.smartScan)
@@ -46,9 +52,21 @@ struct CleanWithDivzApp: App {
                 .environment(appState)
                 .environment(appState.settings)
         } label: {
-            Image(systemName: "sparkles")
-                .accessibilityLabel("CleanWithDivz")
+            MenuBarLabel()
         }
         .menuBarExtraStyle(.window)
+    }
+}
+
+/// The menu bar icon. It lives as long as the app, so it registers how to reopen the main window.
+private struct MenuBarLabel: View {
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        Image(systemName: "sparkles")
+            .accessibilityLabel("CleanWithDivz")
+            .onAppear {
+                AppLifecycle.shared.openMainWindow = { openWindow(id: "main") }
+            }
     }
 }

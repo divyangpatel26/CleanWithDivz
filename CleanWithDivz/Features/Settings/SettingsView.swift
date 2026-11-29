@@ -27,7 +27,9 @@ private struct GeneralSettingsTab: View {
             }
             Section("Menu Bar") {
                 Toggle("Show CleanWithDivz in the menu bar", isOn: $settings.showMenuBarIcon)
-                Text("The menu bar dashboard shows live disk, memory, battery, CPU, network and Bluetooth status. While it's shown, CleanWithDivz keeps running after you close its window.")
+                Toggle("Open the main window when CleanWithDivz starts", isOn: $settings.openWindowAtLaunch)
+                    .disabled(!settings.showMenuBarIcon)
+                Text("While the menu bar icon is shown, closing the window or quitting from the Dock (⌘Q) keeps CleanWithDivz running in the menu bar. To stop it completely, use the power button in the menu bar dashboard or ⌥⌘Q.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section("Startup") {

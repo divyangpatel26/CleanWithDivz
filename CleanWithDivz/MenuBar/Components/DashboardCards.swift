@@ -426,6 +426,7 @@ struct DashboardFooter: View {
     let onOpenApp: () -> Void
     let onShowDashboard: () -> Void
     let onSettings: () -> Void
+    let onQuit: () -> Void
 
     var body: some View {
         HStack {
@@ -441,8 +442,13 @@ struct DashboardFooter: View {
             .buttonStyle(MenuPressStyle())
             .help("Open the Smart Scan dashboard")
             Spacer()
-            FooterIconButton(help: "Settings", action: onSettings) {
-                Image(systemName: "gearshape.fill").font(.system(size: 15)).foregroundStyle(MenuTheme.secondary)
+            HStack(spacing: 2) {
+                FooterIconButton(help: "Settings", action: onSettings) {
+                    Image(systemName: "gearshape.fill").font(.system(size: 15)).foregroundStyle(MenuTheme.secondary)
+                }
+                FooterIconButton(help: "Quit CleanWithDivz", action: onQuit) {
+                    Image(systemName: "power").font(.system(size: 14, weight: .semibold)).foregroundStyle(MenuTheme.secondary)
+                }
             }
         }
         .padding(.horizontal, 6)

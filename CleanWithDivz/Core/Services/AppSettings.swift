@@ -51,6 +51,7 @@ final class AppSettings {
     var diagnosticReportAgeDays: Int { didSet { defaults.set(diagnosticReportAgeDays, forKey: Key.diagnosticAge) } }
     var tempFileAgeDays: Int { didSet { defaults.set(tempFileAgeDays, forKey: Key.tempAge) } }
     var showMenuBarIcon: Bool { didSet { defaults.set(showMenuBarIcon, forKey: Self.showMenuBarIconKey) } }
+    var openWindowAtLaunch: Bool { didSet { defaults.set(openWindowAtLaunch, forKey: AppLifecycle.openWindowAtLaunchKey) } }
 
     nonisolated static let showMenuBarIconKey = "showMenuBarIcon"
 
@@ -73,6 +74,7 @@ final class AppSettings {
         diagnosticReportAgeDays = defaults.object(forKey: Key.diagnosticAge) as? Int ?? 7
         tempFileAgeDays = defaults.object(forKey: Key.tempAge) as? Int ?? 3
         showMenuBarIcon = defaults.object(forKey: Self.showMenuBarIconKey) as? Bool ?? true
+        openWindowAtLaunch = defaults.object(forKey: AppLifecycle.openWindowAtLaunchKey) as? Bool ?? false
         launchAtLogin = SMAppService.mainApp.status == .enabled
     }
 

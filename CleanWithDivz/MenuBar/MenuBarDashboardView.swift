@@ -29,7 +29,8 @@ struct MenuBarDashboardView: View {
             Divider().overlay(Color.white.opacity(0.08))
             DashboardFooter(onOpenApp: { openMain(nil) },
                             onShowDashboard: { openMain(.smartScan) },
-                            onSettings: showSettings)
+                            onSettings: showSettings,
+                            onQuit: { AppLifecycle.shared.quit() })
         }
         .padding(14)
         .frame(width: Self.width)
@@ -71,8 +72,8 @@ struct MenuBarDashboardView: View {
 
     private func openMain(_ item: SidebarItem?) {
         if let item { app.select(item) }
-        openWindow(id: "main")
-        NSApplication.shared.activate()
+        AppLifecycle.shared.openMainWindow = { openWindow(id: "main") }
+        AppLifecycle.shared.showMainWindow()
         dismiss()
     }
 
@@ -87,6 +88,7 @@ struct MenuBarDashboardView: View {
 
     private func showSettings() {
         dismiss()
+        NSApplication.shared.setActivationPolicy(.regular)
         NSApplication.shared.activate()
         openSettings()
     }

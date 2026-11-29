@@ -53,6 +53,7 @@
 		AE8C3AE4E6A2AF40812B00FF /* ScannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1BD74D647AC2E3F8EC6FDAA /* ScannerTests.swift */; };
 		BBEBFECC6166536F30C4F935 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEE18BF1AED15852EAD5A443 /* AppDelegate.swift */; };
 		BC724F87C570CFB34F3E1C4D /* SmartScanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEE03BBBF63F90FDB168331D /* SmartScanViewModel.swift */; };
+		BC81EA9558E1534BEA0C9642 /* AppLifecycle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6472073A01E61D0B130FC4C /* AppLifecycle.swift */; };
 		C0D8B9F29B9B5F2E6659A382 /* SmartScanResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3D22287CAF2B58E0936D161 /* SmartScanResultsView.swift */; };
 		C302D3B53DDD1FAA44F07C8F /* RemovalFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66850C95E97CAF835420F097 /* RemovalFlow.swift */; };
 		C58518B1A6032ADE609AAE3D /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DBCF3C18D739E07E2E92F21 /* AppSettings.swift */; };
@@ -143,6 +144,7 @@
 		BAA04025586A4A4BE60A39EA /* LargeFileScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeFileScanner.swift; sourceTree = "<group>"; };
 		C26C5F90AD46411A1588D584 /* ModelStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelStyles.swift; sourceTree = "<group>"; };
 		C3D22287CAF2B58E0936D161 /* SmartScanResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartScanResultsView.swift; sourceTree = "<group>"; };
+		C6472073A01E61D0B130FC4C /* AppLifecycle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLifecycle.swift; sourceTree = "<group>"; };
 		CD5A9755EFC6BE9270C88762 /* SystemJunkViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemJunkViewModel.swift; sourceTree = "<group>"; };
 		D3CBEC829279E06BEA8E7269 /* URL+Paths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URL+Paths.swift"; sourceTree = "<group>"; };
 		D98E2FB14EEC31C16C8C186A /* MenuBarComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarComponents.swift; sourceTree = "<group>"; };
@@ -308,6 +310,7 @@
 			isa = PBXGroup;
 			children = (
 				AEE18BF1AED15852EAD5A443 /* AppDelegate.swift */,
+				C6472073A01E61D0B130FC4C /* AppLifecycle.swift */,
 				25A3B06BAE4F23A79E3110EF /* AppState.swift */,
 				E3171890A344ECCF995517A6 /* CleanWithDivzApp.swift */,
 				1439510C92E400A0CF4E9BDA /* ContentView.swift */,
@@ -583,6 +586,7 @@
 				BBEBFECC6166536F30C4F935 /* AppDelegate.swift in Sources */,
 				EECFBFB0A877FD5518738FBD /* AppDetailView.swift in Sources */,
 				8830CEA9E8C9E235BB198F11 /* AppDiscoveryService.swift in Sources */,
+				BC81EA9558E1534BEA0C9642 /* AppLifecycle.swift in Sources */,
 				C58518B1A6032ADE609AAE3D /* AppSettings.swift in Sources */,
 				EB13A91BD7B47E34379CC075 /* AppState.swift in Sources */,
 				8263B63369BE0E0F951831AE /* AssociatedFilesFinder.swift in Sources */,

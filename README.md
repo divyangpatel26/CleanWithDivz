@@ -28,7 +28,16 @@ Click the ✦ icon in the menu bar to open a compact dashboard (it closes when y
 | **Connected Devices** | IOBluetooth connected devices. Battery levels appear when macOS publishes them in the I/O Registry (Apple keyboards, mice and trackpads); AirPods battery isn't publicly exposed, so it's hidden rather than guessed. | — |
 | **Footer** | App icon → main window · **Show CleanWithDivz** → Smart Scan dashboard · ⚙ → Settings | |
 
-Monitoring only runs while the dashboard is visible, and slow calls (Bluetooth) run off the main thread. While the menu bar icon is enabled, closing the main window keeps the app running. You can turn the icon off in Settings › General › Menu Bar. The first time Bluetooth devices are read, macOS asks for Bluetooth permission.
+Monitoring only runs while the dashboard is visible, and slow calls (Bluetooth) run off the main thread.
+
+#### Running in the menu bar
+
+* **At launch** only the menu bar icon appears. The main window doesn't open and there's no Dock icon. To open the window, use the dashboard or open the app again. (Settings › General › Menu Bar › *Open the main window when CleanWithDivz starts* changes this.)
+* **Quit from the Dock, ⌘Q or closing the window** hides CleanWithDivz to the menu bar; it keeps running.
+* **The power button in the dashboard footer** (or ⌥⌘Q) quits the app completely. Logout, restart and shutdown always quit normally.
+* The Dock icon appears only while the main or Settings window is open.
+* **Launch at login** is off by default; turn it on in Settings › General if you want the menu bar icon after every restart.
+* If you hide the menu bar icon (Settings › General › Menu Bar), the app goes back to behaving like a normal app. The first time Bluetooth devices are read, macOS asks for Bluetooth permission.
 
 Everything is real: sizes come from the filesystem (allocated, on-disk bytes), disk numbers from `URLResourceValues`, app data from bundle `Info.plist`s and code signatures. Nothing is simulated.
 
